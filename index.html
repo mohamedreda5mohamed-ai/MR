@@ -114,7 +114,7 @@ async function getOrCreateStore(user){
   const {data,error}=await mrSupabase.from('mr_stores').insert({owner_id:user.id,name:settings.name,description:settings.desc,color:settings.color,slug,is_public:false}).select().single();
   if(error) throw error; return data;
 }
-function storePublicUrl(){ return mrStore ? `${location.origin}${location.pathname}?store=${encodeURIComponent(mrStore.slug)}` : ''; }
+function storePublicUrl(){ return mrStore ? `https://mohamedreda5mohamed-ai.github.io/MR/?store=${encodeURIComponent(mrStore.slug)}` : ''; }
 function renderPublishControls(){
   const url=$('publicStoreUrl'), status=$('storePublishStatus'), btn=$('publishStore');
   if(!url||!status||!btn)return;
